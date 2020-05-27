@@ -30,10 +30,10 @@
 - MIT License: Permissive License by Massachusetts Institute of Technology used in open-source projects.
 
 ### Abstract
-This project aims to use public data of air quality stations locate in Mexico, and use this data to send it from a amazon echo petition to a given user in a near-real time fashion. The system will be Cloud base and data only be published to public when it is request.
+This project aims to use public data of air quality stations locate in Mexico, and use this data to send it from a amazon echo petition to a given user in a real time fashion. The system will be Cloud base and data only be published to public when it is request.
  
 ### Goal/Objectives
-Provide a suitable system architecture which would freely provide near-real time data regarding air quality in Mexico. This will allow users to get information about air quality and allowing them to knowingly take actions to safeguard their health, *for instance deciding not to go out if air quality is not good, or doing outdoors activities when air quality is good*. Provided AQI will use the AQI US-EPA 2016 standar. This high level design does not intend to dive into specifics of implementation of the presented components.
+Provide a suitable system architecture which would freely provide real time data regarding air quality in Mexico. This will allow users to get information about air quality and allowing them to knowingly take actions to safeguard their health, *for instance deciding not to go out if air quality is not good, or doing outdoors activities when air quality is good*. Provided AQI will use the AQI US-EPA 2016 standard. This high level design does not intend to dive into specifics of implementation of the presented components.
 
 Additionally, this project targets the open-source software development community, to share code of this project, as long as guidance/practice used in its development.
 
