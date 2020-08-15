@@ -83,10 +83,278 @@ The following are features considered for upcoming development.
 - Mobile notifications: send a SMS and notification in Alexa app about Air quality.
 
 #### Architecture Diagram
+In the following diagram find the components that are both external and part of the system. Note the folowing: The project will be divided in 2 phases. Duw to development limitations.
 
 #### Diagram
+[[diagrams/alexa-air-quality-skill.png]]
+
+#### External components
+- WAQUI API: Source of data through a JSON API, it is limited to 1000 request per second.
 
 #### Owned components
+- **Alexa Custom Skill:** This skill invoke Custom Skill Stream Handler Lambda and send a intent with information about which city will be process.
+
+- **Custom Skill Stream Handler Lambda:** The lambda receive the intent and send the city name to WAQI et City Feed Lambda.
+
+- **WAQI Get City Feed Lambda:**  This lambda performs one or more GET request to WAQI API to obtain data for single city feed.
+
+#### Data structure
+Sample WAQI API /feed/:city response
+
+```
+{
+	"status":"ok",
+	"data":
+	{
+		"aqi":73,
+		"idx":404,
+		"attributions":[{"url":"http://www.aire.df.gob.mx/",
+		"name":"SINAICA - Sistema Nacional de Información de la Calidad del Aire en Mexico",
+		"logo":"Mexico-CuidaMexico.png"},
+		{"url":"http://sinaica.inecc.gob.mx/",
+		"name":"INECC - Instituto Nacional de Ecolog\u0026iacute;a y Cambio Clim\u0026aacute;tico",
+		"logo":"Mexico-INECC.png"
+	},
+	{
+		"url":"https://waqi.info/",
+		"name":"World Air Quality Index Project"}],
+		"city":
+		{
+			"geo":[19.42461,-99.119594],
+			"name":"Merced, México, Mexico",
+			"url":"https://aqicn.org/city/mexico/mexico/merced"
+		},
+		"dominentpol":"o3",
+		"iaqi":
+		{
+			"co":
+			{
+				"v":10
+			},
+			"h":
+			{
+				"v":38
+			},
+			"no2":
+			{
+				"v":23.2
+			},
+			"o3":
+			{
+				"v":72.5
+			},
+			"p":
+			{
+				"v":1025.1
+			},
+			"pm10":
+			{
+				"v":55
+			},
+			"pm25":
+			{
+				"v":107
+			},
+			"so2":
+			{
+				"v":4.3
+			},
+			"t":
+			{
+				"v":22.7
+			},
+			"w":
+			{
+				"v":6
+			}
+		},
+		"time":
+		{
+			"s":"2020-08-15 14:00:00",
+			"tz":"-05:00","v":1597500000,
+			"iso":"2020-08-15T14:00:00-05:00"
+		},
+		"forecast":
+		{
+			"daily":
+			{
+				"o3":
+				[
+					{
+						"avg":16,
+						"day":"2020-08-13",
+						"max":35,
+						"min":7
+					},
+					{
+						"avg":17,
+						"day":"2020-08-14",
+						"max":37,
+						"min":6
+					},
+					{
+						"avg":19,
+						"day":"2020-08-15",
+						"max":42,
+						"min":6
+					},
+					{
+						"avg":21,
+						"day":"2020-08-16",
+						"max":46,
+						"min":6
+					},
+					{
+						"avg":19,
+						"day":"2020-08-17",
+						"max":49,
+						"min":2
+					},
+					{
+						"avg":22,
+						"day":"2020-08-18",
+						"max":49,
+						"min":6
+					},
+					{
+						"avg":19,
+						"day":"2020-08-19",
+						"max":49,
+						"min":7
+					}
+				],
+				"pm10":
+				[
+					{
+						"avg":41,
+						"day":"2020-08-13",
+						"max":51,
+						"min":27
+					},
+					{
+						"avg":37,
+						"day":"2020-08-14",
+						"max":49,
+						"min":22
+					},
+					{
+						"avg":42,
+						"day":"2020-08-15",
+						"max":54,
+						"min":34
+					},
+					{
+						"avg":39,
+						"day":"2020-08-16",
+						"max":56,
+						"min":28
+					},
+					{
+						"avg":36,
+						"day":"2020-08-17",
+						"max":59,
+						"min":24
+					},
+					{
+						"avg":45,
+						"day":"2020-08-18",
+						"max":55,
+						"min":27
+					},
+					{
+						"avg":33,
+						"day":"2020-08-19",
+						"max":56,
+						"min":17
+					}
+				],
+				"pm25":
+				[
+					{
+						"avg":95,
+						"day":"2020-08-13",
+						"max":116,
+						"min":69
+					},
+					{
+						"avg":109,
+						"day":"2020-08-14",
+						"max":153,
+						"min":80
+					},
+					{
+						"avg":117,
+						"day":"2020-08-15",
+						"max":157,
+						"min":89
+					},
+					{
+						"avg":101,
+						"day":"2020-08-16",
+						"max":146,
+						"min":79
+					},
+					{
+						"avg":64,
+						"day":"2020-08-17",
+						"max":116,
+						"min":54
+					},
+					{
+						"avg":85,
+						"day":"2020-08-18",
+						"max":145,
+						"min":58
+					}
+				],
+				"uvi":
+				[
+					{
+						"avg":0,
+						"day":"2020-08-14",
+						"max":0,
+						"min":0
+					},
+					{
+						"avg":1,
+						"day":"2020-08-15",
+						"max":10,
+						"min":0
+					},
+					{
+						"avg":1,
+						"day":"2020-08-16",
+						"max":10,
+						"min":0
+					},
+					{
+						"avg":1,
+						"day":"2020-08-17",
+						"max":10,
+						"min":0
+					},
+					{
+						"avg":1,
+						"day":"2020-08-18",
+						"max":9,
+						"min":0
+					},
+					{
+						"avg":1,
+						"day":"2020-08-19",
+						"max":10,
+						"min":0
+					}
+				]
+			}
+		},
+		"debug":
+		{
+			"sync":"2020-08-16T05:28:03+09:00"
+		}
+	}
+}
+```
 
 #### End-to-end flow of Alexa skill sequence diagram
 
