@@ -15,7 +15,6 @@
         - Architecture Diagram
         - [External Components](#external-components)
         - [Owned Components](#owned-components)
-        - [End-to-End flow: Sequence Diagram](#end-to-end-flow-of-Alexa-skill-sequence-diagram)
 * [Costs](#cost)
 
 ### Definitions and Acronyms
@@ -24,7 +23,6 @@
 - AWS: Amazon Web Services
 - API: Application Program Interface
 - CityFeed: A city feed represents the collection of air quality data reported by stations within a city(or in certain cases a Mexican States). For example, if Mexico city has "N" number of stations, Mexico's CityFeed would represent Mexico a single city, which all the Air Quality data from these "N" stations.
-- DTO: Data Transfer Object
 - [Lambda](https://aws.amazon.com/lambda/): AWS solution to runcode in a serverless fashion(no servers required).
 - Amazon Echo: Is a hands-free speaker you control with your voice.
 - MIT License: Permissive License by Massachusetts Institute of Technology used in open-source projects.
@@ -51,7 +49,7 @@ Additionally, this project targets the open-source software development communit
 - As per WAQI's terms ["The data can not be redistributed as cache or archived data"](https://aqicn.org/api/tos/), however the way system stores data is to detect changes, and does not redistribute cache or archive data, only new information is published.
 
 ### Limitations & Unknowns
-- WAQI's data seems presented as "real-time", however there's no confirmed update frequency for specific cities.
+- WAQI's data seems presented as real time, however there's no confirmed update frequency for specific cities.
 - There's no know push method to listen for data changes in WAQI's API, so we "pull" via GET HTTP request.
 
 ### Supported use-cases
@@ -63,7 +61,6 @@ Additionally, this project targets the open-source software development communit
 ### Out of scope
 - Any form of user data collection: no data will be collected in this project.
 - Messages specific to an individual "station" within a city.
-- Notifications on areas that are not located in Mexico.
 - Search/Lookup functionalities
 - Error handling
 - Retry mechanisms
@@ -79,7 +76,7 @@ Relies on Amazon echo events to trigger a call to the data source, and use AWS L
 
 #### Phase 2: Next steps
 The following are features considered for upcoming development.
-- Error handling flow: Consider user of aws step functions or equivalent, to proper handle failure of the components within the systems.
+- Error handling flow: Consider user of AWS step functions or equivalent, to proper handle failure of the components within the systems.
 - Mobile notifications: send a SMS and notification in Alexa app about Air quality.
 
 #### Architecture Diagram
@@ -356,6 +353,19 @@ Sample WAQI API /feed/:city response
 }
 ```
 
-#### End-to-end flow of Alexa skill sequence diagram
-
 ### Costs
+Cities to support are in Mexico 
+
+#### Monthly Cost (30 days)
+
+##### Lambda detailed pricing ([see AWS Lambda Pricing](https://aws.amazon.com/lambda/pricing/))
+
+- Memory: $0.0009765625 price per 192MB -> $0.0009765625 per 0.1875 GB
+$0.1875 GB per 10 seconds = 1,875,000.00 GB
+**1,875,000.00 GB per $0.000166667 = $31.25**
+
+- request: **$0.20 per 1M request**
+
+Combined: ssuming each lambda request lasted 10 seconds and used 128mb of memory during this execution. 
+Duration cost per 1 Millon request: 1,875,000.00 GB per $0.000166667 = $31.25
+Estimate combined cost of 1 Million request: $31.25 + 0.20 = **$31.45 USD**
